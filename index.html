@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Kaleeswari ❤️</title>
+
+<style>
+body{
+  margin:0;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  font-family:'Segoe UI',sans-serif;
+  overflow:hidden;
+  text-align:center;
+  color:white;
+}
+
+/* Fade animation */
+.fade{
+  animation:fadeIn 2s ease-in-out;
+}
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+/* Floating animation */
+.float{
+  animation:float 2s infinite alternate;
+}
+@keyframes float{
+  from{transform:translateY(0px);}
+  to{transform:translateY(-10px);}
+}
+
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:25px;
+  font-size:18px;
+  background:white;
+  color:#ff4e50;
+  cursor:pointer;
+  margin-top:20px;
+}
+
+#container{
+  position:absolute;
+  width:100%;
+  height:100%;
+  overflow:auto;
+}
+
+.rain{
+  position:fixed;
+  top:-10px;
+  color:red;
+  animation:rain 4s linear infinite;
+}
+@keyframes rain{
+  to{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgm" loop>
+  <source src="aaruyire.mp3" type="audio/mpeg">
+</audio>
+
+<div id="container" class="fade">
+
+<h1 class="float">😢 Manuchuru 🙇‍♀️</h1>
+
+<div id="messages"></div>
+
+<button onclick="nextPhase()">Continue</button>
+
+</div>
+
+<script>
+
+var music=document.getElementById("bgm");
+
+function nextPhase(){
+  music.play();
+  document.getElementById("container").innerHTML="";
+
+  var box=document.getElementById("container");
+
+  // 100 Manuchuru
+  for(let i=0;i<100;i++){
+    box.innerHTML+="Manuchuru 🙇‍♀️<br>";
+  }
+
+  // 100 Sorry
+  for(let i=0;i<100;i++){
+    box.innerHTML+="Sorry 🥺<br>";
+  }
+
+  box.innerHTML+=`
+  <h2>Sorry dii Pondatii ❤️</h2>
+
+  <p>
+  Kaleeswari… I know I hurt you badly.  
+  You getting angry is correct.  
+  But please forgive me.  
+  I never meant to hurt you.  
+  You are my happiness.
+  </p>
+
+  <p style="font-style:italic;">
+  “True love is not about never making mistakes,  
+  it’s about realizing them and fixing them with all your heart.”
+  </p>
+
+  <h3>Love You ❤️</h3>
+  `;
+
+  var languages=[
+  "I love you",
+  "Naan unnai kadhalikkiren",
+  "Te amo",
+  "Je t’aime",
+  "Ich liebe dich",
+  "Ti amo",
+  "Aishiteru",
+  "Saranghae",
+  "Wo ai ni",
+  "Ya tebya lyublyu",
+  "Eu te amo",
+  "Ana behibek",
+  "Main tumse pyar karta hoon",
+  "Ik hou van jou",
+  "Mahal kita",
+  "Nakupenda",
+  "Jeg elsker deg",
+  "Kocham cie",
+  "Aku cinta kamu",
+  "Volim te"
+  ];
+
+  languages.forEach(lang=>{
+    box.innerHTML+=lang+" ❤️<br>";
+  });
+
+  box.innerHTML+=`
+  <br>
+  <p>
+  Crctu tha enna vitta pathuka unaku neraya per irukaga ana...  
+  Enna mari pathuka yaru illa 😌  
+  Because unna hurt aakutathu naatha,  
+  atha samathana paduthurathu naatha,  
+  aprm unna again tension panrathu naatha 😅
+  </p>
+
+  <br>
+  <button onclick="forgive()">I Forgive You ❤️</button>
+  `;
+}
+
+function forgive(){
+  document.getElementById("container").innerHTML=`
+  <h1 class="fade">En Pondatii Enna Manuchuta 😁❤️</h1>
+  <p>I’m the luckiest person in the world!</p>
+  <img src="dudu.gif" width="200">
+  `;
+
+  // Confetti
+  for(let i=0;i<150;i++){
+    let conf=document.createElement("div");
+    conf.innerHTML="🎉";
+    conf.style.position="fixed";
+    conf.style.left=Math.random()*100+"vw";
+    conf.style.top="-10px";
+    conf.style.fontSize="25px";
+    conf.style.animation="rain 3s linear infinite";
+    document.body.appendChild(conf);
+  }
+
+  // Love rain
+  for(let i=0;i<100;i++){
+    let heart=document.createElement("div");
+    heart.className="rain";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(3+Math.random()*2)+"s";
+    document.body.appendChild(heart);
+  }
+}
+
+</script>
+
+</body>
+</html>
